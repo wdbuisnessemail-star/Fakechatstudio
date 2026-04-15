@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FakeChat Studio – Realistic Prank Message Generator</title>
+<meta name="description" content="Create realistic fake WhatsApp, Instagram DM, iMessage, Facebook Messenger & TikTok chat screenshots in seconds. Free prank tool — no sign-up needed!">
+<meta name="keywords" content="fake chat generator, fake whatsapp, fake instagram dm, fake imessage, prank text, fake screenshot">
+<meta name="author" content="FakeChat Studio">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="FakeChat Studio – Realistic Prank Message Generator">
+<meta property="og:description" content="Create pixel-perfect fake WhatsApp, Instagram, iMessage, Facebook & TikTok screenshots in seconds. 100% free!">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FakeChat Studio – Prank Message Generator">
+<meta name="twitter:description" content="Generate realistic fake chat screenshots in seconds. Free & no sign-up!">
+<meta name="theme-color" content="#4f46e5">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='serif'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='125' font-size='100' text-anchor='middle' font-family='serif'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ========== ROOT ========== */
+:root{
+  --bg:#f6f7fb; --bg2:#edf0f8; --sur:#ffffff; --s2:#f2f4fb;
+  --bdr:#e2e5f0; --tx:#0f1123; --tx2:#505470; --tx3:#9599b8;
+  --acc:#4f46e5; --ach:#4338ca;
+  --wapp:#25d366; --insta:#e1306c; --blue:#007aff;
+  --fb:#1877f2; --tik:#010101;
+  --red:#ef4444;
+  --r:20px; --rm:13px; --rs:9px;
+  --s1:0 2px 12px rgba(15,17,50,.06);
+  --s2s:0 8px 36px rgba(15,17,50,.10);
+  --s3:0 20px 60px rgba(15,17,50,.13);
+  --font:'Plus Jakarta Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font-family:var(--font)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--acc);border-radius:99px}
+
+/* ========== UTIL ========== */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.stag{display:inline-flex;align-items:center;gap:6px;background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.18);color:var(--acc);border-radius:99px;padding:5px 15px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.sh{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:14px}
+.ss{font-size:1rem;color:var(--tx2);max-width:460px;margin:0 auto 52px}
+.ctr{text-align:center}
+.sec{padding:96px 0}
+.sec-w{background:#fff}
+.sec-g{background:var(--bg)}
+
+/* ========== NAV ========== */
+nav{position:sticky;top:0;z-index:300;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);height:62px}
+.ni{max-width:1120px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nlogo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:800;cursor:pointer}
+.nli{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--acc),#818cf8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.95rem}
+.nlinks{display:flex;align-items:center;gap:4px}
+.nl{padding:7px 13px;border-radius:var(--rs);font-size:.875rem;font-weight:500;color:var(--tx2);cursor:pointer;transition:all .18s;background:none;border:none}
+.nl:hover{background:var(--bg2);color:var(--tx)}
+.ncta{background:var(--acc);color:#fff;padding:8px 18px;border-radius:var(--rs);font-size:.875rem;font-weight:700;border:none;cursor:pointer;transition:all .18s;margin-left:4px}
+.ncta:hover{background:var(--ach);transform:translateY(-1px);box-shadow:0 4px 16px rgba(79,70,229,.3)}
+.nback{display:none;align-items:center;gap:7px;background:var(--s2);border:1.5px solid var(--bdr);color:var(--tx2);padding:7px 14px;border-radius:var(--rs);font-size:.875rem;font-weight:500;cursor:pointer;transition:all .18s}
+.nback:hover{background:var(--bg2);color:var(--tx)}
+
+/* ========== ADS ========== */
+.adtop{background:#fff;border-bottom:1px solid var(--bdr);text-align:center;padding:9px;font-size:.77rem;color:var(--tx3);display:flex;align-items:center;justify-content:center;gap:10px}
+.ab{background:var(--s2);border:1px solid var(--bdr);border-radius:4px;padding:2px 8px;font-size:.68rem;font-weight:700;letter-spacing:.08em;color:var(--tx3)}
+.adbox{background:var(--s2);border:2px dashed var(--bdr);border-radius:var(--rm);padding:20px;text-align:center;color:var(--tx3);font-size:.82rem;margin-bottom:60px}
+.adsticky{position:fixed;bottom:0;left:0;right:0;z-index:250;background:#fff;border-top:1px solid var(--bdr);padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 -4px 20px rgba(15,17,50,.07)}
+.adsi{flex:1;max-width:680px;background:var(--s2);border:1px dashed var(--bdr);border-radius:8px;padding:7px;text-align:center;font-size:.74rem;color:var(--tx3)}
+.adsc{background:none;border:none;cursor:pointer;color:var(--tx3);font-size:1rem;padding:4px 8px;flex-shrink:0}
+
+/* ========== HERO ========== */
+.hero{padding:90px 24px 80px;text-align:center;position:relative;overflow:hidden;background:#fff}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(ellipse,rgba(79,70,229,.07) 0%,transparent 65%);pointer-events:none}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:22px;max-width:860px;margin-left:auto;margin-right:auto}
+.hero h1 em{font-style:italic;font-family:'Instrument Serif',serif;background:linear-gradient(135deg,var(--acc) 0%,#818cf8 45%,var(--insta) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.05rem;color:var(--tx2);max-width:560px;margin:0 auto 36px;line-height:1.75}
+.hbtns{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:60px}
+.hbp,.hbs{padding:14px 28px;border-radius:var(--rm);font-size:1rem;font-weight:700;cursor:pointer;border:none;transition:all .22s;display:flex;align-items:center;gap:8px}
+.hbp{background:var(--acc);color:#fff;box-shadow:0 8px 24px rgba(79,70,229,.28)}
+.hbp:hover{background:var(--ach);transform:translateY(-2px);box-shadow:0 12px 32px rgba(79,70,229,.36)}
+.hbs{background:#fff;color:var(--tx);border:1.5px solid var(--bdr)}
+.hbs:hover{background:var(--bg2);transform:translateY(-1px)}
+.hstats{display:flex;justify-content:center;border:1px solid var(--bdr);border-radius:var(--r);background:#fff;box-shadow:var(--s1);overflow:hidden;max-width:680px;margin:0 auto}
+.hstat{flex:1;padding:22px 16px;text-align:center;border-right:1px solid var(--bdr)}
+.hstat:last-child{border-right:none}
+.hsn{font-size:1.8rem;font-weight:800;line-height:1;margin-bottom:4px}
+.hsl{font-size:.76rem;color:var(--tx3);font-weight:500}
+
+/* ========== HOW IT WORKS ========== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.step{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:32px 28px;box-shadow:var(--s1);transition:all .2s}
+.step:hover{box-shadow:var(--s2s);transform:translateY(-3px)}
+.stepn{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--acc),#818cf8);color:#fff;font-size:1.1rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.step h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.step p{font-size:.88rem;color:var(--tx2);line-height:1.65}
+
+/* ========== TOOL CARDS ========== */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left;margin-top:50px}
+.tcard{background:#fff;border:1.5px solid var(--bdr);border-radius:var(--r);overflow:hidden;box-shadow:var(--s1);cursor:pointer;transition:all .25s}
+.tcard:hover{box-shadow:var(--s2s);transform:translateY(-4px);border-color:var(--acc)}
+.tctop{padding:28px 26px 22px}
+.ticon{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px}
+.t-wa  .ticon{background:linear-gradient(135deg,#25d366,#128c7e)}
+.t-ig  .ticon{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#bc1888)}
+.t-im  .ticon{background:linear-gradient(135deg,#007aff,#34aadc)}
+.t-fb  .ticon{background:linear-gradient(135deg,#1877f2,#42a5f5)}
+.t-tk  .ticon{background:linear-gradient(135deg,#010101,#69c9d0)}
+.tcard h3{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+.tcard p{font-size:.875rem;color:var(--tx2);line-height:1.65}
+.tcfoot{border-top:1px solid var(--bdr);padding:12px 26px;display:flex;align-items:center;justify-content:space-between}
+.ttag{background:var(--bg2);border:1px solid var(--bdr);color:var(--tx3);border-radius:99px;padding:3px 10px;font-size:.71rem;font-weight:600;margin-right:4px}
+.tarrow{color:var(--acc);font-size:1.1rem;font-weight:700}
+
+/* ========== FEATURES ========== */
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
+.fcard{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:26px 20px;box-shadow:var(--s1);text-align:center;transition:all .2s}
+.fcard:hover{box-shadow:var(--s2s);transform:translateY(-2px)}
+.ficon{font-size:2rem;margin-bottom:13px}
+.fcard h4{font-size:.93rem;font-weight:700;margin-bottom:7px}
+.fcard p{font-size:.82rem;color:var(--tx2);line-height:1.6}
+
+/* ========== USE CASES ========== */
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:50px}
+.ccard{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:28px;box-shadow:var(--s1);display:flex;gap:16px;transition:all .2s}
+.ccard:hover{box-shadow:var(--s2s);transform:translateY(-2px)}
+.cemoji{font-size:2.1rem;flex-shrink:0}
+.ccard h3{font-size:1rem;font-weight:700;margin-bottom:6px}
+.ccard p{font-size:.87rem;color:var(--tx2);line-height:1.65}
+
+/* ========== FAQ ========== */
+.faqlist{max-width:720px;margin:50px auto 0}
+.faqitem{background:#fff;border:1px solid var(--bdr);border-radius:var(--rm);margin-bottom:12px;overflow:hidden}
+.faqq{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;font-size:.93rem;user-select:none;transition:background .15s}
+.faqq:hover{background:var(--bg2)}
+.faqico{font-size:1.1rem;transition:transform .25s;color:var(--acc);flex-shrink:0}
+.faqa{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;font-size:.9rem;color:var(--tx2);line-height:1.75;padding:0 22px}
+.faqitem.open .faqa{max-height:200px;padding:0 22px 18px}
+.faqitem.open .faqico{transform:rotate(45deg)}
+
+/* ========== ABOUT ========== */
+.about-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-tx h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.025em;margin-bottom:18px}
+.about-tx p{font-size:.95rem;color:var(--tx2);line-height:1.8;margin-bottom:14px}
+.avals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.aval{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rm);padding:14px 16px}
+.aval strong{display:block;font-size:.9rem;font-weight:700;margin-bottom:3px}
+.aval span{font-size:.81rem;color:var(--tx2)}
+.avis{background:linear-gradient(135deg,var(--bg2),#e8eaf8);border:1px solid var(--bdr);border-radius:var(--r);padding:30px;box-shadow:var(--s2s);display:flex;flex-direction:column;gap:13px}
+.asr{background:#fff;border-radius:var(--rm);padding:15px 17px;display:flex;align-items:center;gap:12px;box-shadow:var(--s1)}
+.asico{font-size:1.3rem}
+.asr strong{display:block;font-size:1.2rem;font-weight:800;line-height:1}
+.asr span{font-size:.78rem;color:var(--tx3)}
+
+/* ========== TEAM ========== */
+.tgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
+.tmcard{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:26px 20px;text-align:center;box-shadow:var(--s1);transition:all .2s}
+.tmcard:hover{box-shadow:var(--s2s);transform:translateY(-3px)}
+.tmav{width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff}
+.tmcard h4{font-size:.93rem;font-weight:700;margin-bottom:3px}
+.tmcard .tmrole{font-size:.78rem;color:var(--tx3);display:block}
+.tmcard .tmbadge{display:inline-block;margin-top:7px;background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.18);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:.7rem;font-weight:700}
+
+/* ========== CONTACT ========== */
+.contact-in{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact-info h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.025em;margin-bottom:16px}
+.contact-info p{font-size:.95rem;color:var(--tx2);line-height:1.8;margin-bottom:26px}
+.citems{display:flex;flex-direction:column;gap:12px}
+.citem{display:flex;align-items:center;gap:13px;background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rm);padding:14px 17px}
+.cico{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#818cf8);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.citem strong{display:block;font-size:.87rem;font-weight:700;margin-bottom:2px}
+.citem span{font-size:.81rem;color:var(--tx2)}
+.cform{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:32px;box-shadow:var(--s2s)}
+.cform h3{font-size:1.15rem;font-weight:800;margin-bottom:20px}
+.cfg{margin-bottom:13px}
+.cfg label{display:block;font-size:.77rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.cfg input,.cfg select,.cfg textarea{width:100%;padding:10px 13px;background:var(--s2);border:1.5px solid var(--bdr);border-radius:var(--rs);font-size:.9rem;color:var(--tx);outline:none;transition:border .18s,box-shadow .18s;resize:none}
+.cfg input:focus,.cfg select:focus,.cfg textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.cfrow{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.cfsub{width:100%;padding:12px;background:var(--acc);color:#fff;border:none;border-radius:var(--rs);font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
+.cfsub:hover{background:var(--ach);transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,70,229,.3)}
+
+/* ========== CTA ========== */
+.ctasec{padding:80px 24px;background:linear-gradient(135deg,var(--acc) 0%,#818cf8 100%);text-align:center}
+.ctasec h2{font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:800;color:#fff;margin-bottom:12px}
+.ctasec p{font-size:1rem;color:rgba(255,255,255,.82);margin-bottom:28px}
+.ctabtn{background:#fff;color:var(--acc);padding:13px 30px;border-radius:var(--rm);font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.ctabtn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+/* ========== FOOTER ========== */
+footer{background:#0f1123;color:#fff;padding:60px 0 0}
+.fi{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px}
+.fbrand p{font-size:.875rem;color:rgba(255,255,255,.45);line-height:1.75;margin-top:13px;max-width:260px}
+.fcol h4{font-size:.82rem;font-weight:700;margin-bottom:15px;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.fl{display:block;font-size:.875rem;color:rgba(255,255,255,.65);margin-bottom:9px;cursor:pointer;transition:color .15s;background:none;border:none;text-align:left;padding:0}
+.fl:hover{color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding:18px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fbott{font-size:.78rem;color:rgba(255,255,255,.35)}
+.fsocs{display:flex;gap:9px}
+.fsoc{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;transition:all .18s}
+.fsoc:hover{background:var(--acc);border-color:var(--acc)}
+
+/* ========== TOAST ========== */
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(12px);background:#0f1123;color:#fff;padding:11px 22px;border-radius:99px;font-size:.875rem;font-weight:500;opacity:0;transition:all .28s;z-index:999;pointer-events:none;white-space:nowrap;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ====================================================
+   TOOL SCREENS
+==================================================== */
+.tscreen{display:none;min-height:100vh;padding-bottom:100px}
+.tscreen.active{display:block;animation:fslide .3s ease}
+@keyframes fslide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.thead{background:#fff;border-bottom:1px solid var(--bdr);padding:20px 24px}
+.thi{max-width:1100px;margin:0 auto}
+.tbc{font-size:.8rem;color:var(--tx3);margin-bottom:7px;cursor:pointer;background:none;border:none;padding:0;display:block}
+.tbc:hover{color:var(--acc)}
+.ttr{display:flex;align-items:center;gap:13px}
+.tti{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0}
+.tti.wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.tti.ig{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888)}
+.tti.im{background:linear-gradient(135deg,#007aff,#34aadc)}
+.tti.fb{background:linear-gradient(135deg,#1877f2,#42a5f5)}
+.tti.tk{background:linear-gradient(135deg,#010101,#69c9d0)}
+.thead h1{font-size:1.35rem;font-weight:800;margin-bottom:2px}
+.thead p{font-size:.84rem;color:var(--tx2)}
+.tbody{max-width:1100px;margin:28px auto;padding:0 24px}
+.tlayout{display:grid;grid-template-columns:370px 1fr;gap:28px;align-items:start}
+
+/* CONTROL PANEL */
+.cpanel{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:24px;box-shadow:var(--s1);position:sticky;top:82px}
+.csect{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin:17px 0 10px}
+.csect:first-child{margin-top:0}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:.77rem;font-weight:600;color:var(--tx2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 12px;background:var(--s2);border:1.5px solid var(--bdr);border-radius:var(--rs);font-size:.9rem;color:var(--tx);outline:none;transition:border .18s,box-shadow .18s;resize:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stog{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sbtn{padding:9px 12px;border-radius:var(--rs);border:1.5px solid var(--bdr);background:var(--s2);color:var(--tx2);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .18s;text-align:center}
+.sbtn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sbtn:hover:not(.active){border-color:var(--acc);color:var(--acc)}
+.estrip{display:flex;flex-wrap:wrap;gap:3px;background:var(--s2);border-radius:var(--rs);padding:7px;margin-bottom:10px}
+.eb{font-size:1.15rem;padding:3px;border:none;background:none;cursor:pointer;border-radius:5px;transition:transform .1s,background .1s;line-height:1}
+.eb:hover{transform:scale(1.3);background:var(--bg2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 15px;border-radius:var(--rs);font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;margin-bottom:8px}
+.btn:last-child{margin-bottom:0}
+.bg{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff}.bg:hover{opacity:.9;transform:translateY(-1px)}
+.ba{background:var(--acc);color:#fff}.ba:hover{background:var(--ach);transform:translateY(-1px);box-shadow:0 4px 16px rgba(79,70,229,.28)}
+.bo{background:var(--s2);border:1.5px solid var(--bdr);color:var(--tx2)}.bo:hover{border-color:var(--acc);color:var(--acc)}
+.bd{background:rgba(239,68,68,.08);border:1.5px solid rgba(239,68,68,.2);color:var(--red)}.bd:hover{background:rgba(239,68,68,.14)}
+.brow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* PREVIEW */
+.prevcol{display:flex;flex-direction:column;align-items:center;gap:14px}
+.prevlbl{font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);align-self:flex-start}
+.pshell{width:100%;max-width:360px;border-radius:26px;overflow:hidden;box-shadow:var(--s3);border:1px solid var(--bdr)}
+.spanel{width:100%;max-width:360px;background:linear-gradient(135deg,#f0f0ff,#fff8ff);border:1px solid #e0dffe;border-radius:var(--r);padding:17px 19px}
+.spanel h4{font-size:.9rem;font-weight:700;margin-bottom:4px}
+.spanel p{font-size:.8rem;color:var(--tx2);margin-bottom:11px}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbt{background:#fff;border:1px solid var(--bdr);border-radius:var(--rs);padding:8px 10px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .18s;text-align:center;color:var(--tx2)}
+.sbt:hover{border-color:var(--acc);color:var(--acc)}
+
+/* ================================================
+   WHATSAPP UI — Realistic Background
+================================================ */
+.wa-hdr{background:#075e54;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.wa-av{width:40px;height:40px;border-radius:50%;background:#128c7e;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;font-weight:800;flex-shrink:0}
+.wa-inf{flex:1;min-width:0}
+.wa-nm{font-size:.94rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-st{font-size:.7rem;color:rgba(255,255,255,.72)}
+.wa-ic{display:flex;gap:15px;color:rgba(255,255,255,.85);font-size:.95rem}
+.wa-body{
+  min-height:380px;max-height:380px;overflow-y:auto;
+  padding:10px 8px;display:flex;flex-direction:column;gap:3px;scroll-behavior:smooth;
+  background-color:#e5ddd5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(transparent,transparent 29px,rgba(0,0,0,0.03) 29px,rgba(0,0,0,0.03) 30px);
+}
+.wa-msg{max-width:76%;padding:7px 10px 4px;border-radius:8px;font-size:.87rem;line-height:1.45;word-break:break-word;animation:pop .2s cubic-bezier(.34,1.56,.64,1);position:relative}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.wa-msg.sent{background:#dcf8c6;align-self:flex-end;border-bottom-right-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.13)}
+.wa-msg.recv{background:#fff;align-self:flex-start;border-bottom-left-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.13)}
+.wa-meta{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:2px}
+.wa-tm{font-size:.64rem;color:rgba(0,0,0,.4)}
+.wa-tk{font-size:.72rem}.wa-tk.blue{color:#53bdeb}.wa-tk.grey{color:rgba(0,0,0,.3)}
+.wa-foot{background:#f0f0f0;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.wa-fi{flex:1;background:#fff;border-radius:99px;padding:8px 13px;font-size:.85rem;color:#aaa}
+
+/* ================================================
+   INSTAGRAM UI — Realistic Background
+================================================ */
+.ig-hdr{background:#fff;border-bottom:1px solid #dbdbdb;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.ig-bk{font-size:1.05rem;color:#000}
+.ig-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#bc1888);display:flex;align-items:center;justify-content:center;font-size:.88rem;color:#fff;font-weight:800;flex-shrink:0;border:2px solid #fff;box-shadow:0 0 0 2px #c13584}
+.ig-inf{flex:1;min-width:0}
+.ig-un{font-size:.88rem;font-weight:700;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ig-sub{font-size:.7rem;color:#8e8e8e}
+.ig-hic{display:flex;gap:13px;color:#000;font-size:.95rem}
+.ig-body{background:#fff;min-height:380px;max-height:380px;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:5px;scroll-behavior:smooth}
+.ig-msg{max-width:72%;padding:9px 14px;border-radius:22px;font-size:.87rem;line-height:1.4;word-break:break-word;animation:pop .2s ease}
+.ig-msg.sent{background:#0095f6;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ig-msg.recv{background:#efefef;color:#000;align-self:flex-start;border-bottom-left-radius:4px}
+.ig-seen{font-size:.67rem;color:#8e8e8e;text-align:right;align-self:flex-end;padding-right:3px;margin-top:-3px}
+.ig-foot{background:#fafafa;border-top:1px solid #dbdbdb;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.ig-fi{flex:1;border:1px solid #dbdbdb;border-radius:22px;padding:7px 13px;font-size:.85rem;color:#aaa}
+.ig-fic{display:flex;gap:11px;color:#000;font-size:.95rem}
+
+/* ================================================
+   IMESSAGE UI — Realistic Background
+================================================ */
+.im-hdr{background:#f2f2f7;border-bottom:1px solid rgba(0,0,0,.1);padding:9px 14px;text-align:center}
+.im-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#5e5ce6,#007aff);margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#fff;font-weight:800}
+.im-cn{font-size:.83rem;font-weight:700;color:#000}
+.im-sub{font-size:.69rem;color:#007aff}
+.im-body{background:#fff;min-height:380px;max-height:380px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:3px;scroll-behavior:smooth}
+.im-date{text-align:center;font-size:.64rem;color:#8e8e93;font-weight:500;margin:6px 0}
+.im-msg{max-width:72%;padding:9px 13px;border-radius:18px;font-size:.87rem;line-height:1.4;word-break:break-word;font-family:-apple-system,BlinkMacSystemFont,sans-serif;animation:pop .2s ease}
+.im-msg.sent{background:#007aff;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.im-msg.recv{background:#e9e9eb;color:#000;align-self:flex-start;border-bottom-left-radius:4px}
+.im-rcpt{font-size:.64rem;color:#8e8e93;text-align:right;align-self:flex-end;padding-right:3px;margin-top:-2px}
+.im-foot{background:#f2f2f7;border-top:1px solid rgba(0,0,0,.1);padding:8px 10px;display:flex;align-items:center;gap:8px}
+.im-fi{flex:1;background:#fff;border:1px solid #c7c7cc;border-radius:99px;padding:7px 13px;font-size:.85rem;color:#c7c7cc}
+.im-send{color:#007aff;font-size:1.1rem}
+
+/* ================================================
+   FACEBOOK MESSENGER UI — Realistic
+================================================ */
+.fb-hdr{background:#fff;border-bottom:1px solid #e4e6eb;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.fb-bk{color:#0084ff;font-size:1.1rem;font-weight:700}
+.fb-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#1877f2,#42a5f5);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#fff;font-weight:800;flex-shrink:0;position:relative}
+.fb-dot{position:absolute;bottom:1px;right:1px;width:10px;height:10px;background:#31a24c;border-radius:50%;border:2px solid #fff}
+.fb-inf{flex:1;min-width:0}
+.fb-nm{font-size:.9rem;font-weight:700;color:#050505;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-st{font-size:.7rem;color:#31a24c;font-weight:600}
+.fb-hic{display:flex;gap:14px}
+.fb-hib{width:32px;height:32px;border-radius:50%;background:#f0f2f5;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#0084ff;cursor:pointer}
+.fb-body{
+  min-height:380px;max-height:380px;overflow-y:auto;
+  padding:12px 10px;display:flex;flex-direction:column;gap:4px;scroll-behavior:smooth;
+  background-color:#fff;
+}
+.fb-msg{max-width:72%;padding:9px 14px;border-radius:20px;font-size:.87rem;line-height:1.45;word-break:break-word;animation:pop .2s ease}
+.fb-msg.sent{background:#0084ff;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.fb-msg.recv{background:#f0f2f5;color:#050505;align-self:flex-start;border-bottom-left-radius:4px}
+.fb-rcpt{font-size:.65rem;color:#8a8d91;text-align:right;align-self:flex-end;padding-right:3px;margin-top:-2px}
+.fb-recvrow{display:flex;align-items:flex-end;gap:6px;align-self:flex-start}
+.fb-sav{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#1877f2,#42a5f5);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff;font-weight:800;flex-shrink:0}
+.fb-foot{background:#fff;border-top:1px solid #e4e6eb;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.fb-fic{color:#0084ff;font-size:1.1rem}
+.fb-fi{flex:1;background:#f0f2f5;border-radius:99px;padding:8px 14px;font-size:.85rem;color:#8a8d91}
+.fb-fic2{display:flex;gap:10px;color:#0084ff;font-size:1rem}
+.fb-day{text-align:center;font-size:.68rem;color:#8a8d91;font-weight:600;margin:8px 0;letter-spacing:.03em}
+
+/* ================================================
+   TIKTOK DM UI — Realistic
+================================================ */
+.tk-hdr{background:#121212;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #2a2a2a}
+.tk-bk{color:#fff;font-size:1.05rem}
+.tk-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#fff;font-weight:800;flex-shrink:0;position:relative;background:linear-gradient(135deg,#69c9d0,#ee1d52,#010101)}
+.tk-vfy{position:absolute;bottom:-2px;right:-2px;background:#20d5ec;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:#fff;border:1.5px solid #121212}
+.tk-inf{flex:1;min-width:0}
+.tk-nm{font-size:.9rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-st{font-size:.69rem;color:#8a8a8a}
+.tk-hic{display:flex;gap:12px}
+.tk-hib{color:#fff;font-size:1rem}
+.tk-body{
+  min-height:380px;max-height:380px;overflow-y:auto;
+  padding:12px 10px;display:flex;flex-direction:column;gap:5px;scroll-behavior:smooth;
+  background:#121212;
+}
+.tk-msg{max-width:72%;padding:10px 14px;border-radius:20px;font-size:.87rem;line-height:1.45;word-break:break-word;animation:pop .2s ease}
+.tk-msg.sent{background:#fe2c55;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.tk-msg.recv{background:#2a2a2a;color:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.tk-rcpt{font-size:.65rem;color:#555;text-align:right;align-self:flex-end;padding-right:3px;margin-top:-3px}
+.tk-recvrow{display:flex;align-items:flex-end;gap:6px;align-self:flex-start}
+.tk-sav{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#69c9d0,#ee1d52);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff;font-weight:800;flex-shrink:0}
+.tk-foot{background:#1a1a1a;border-top:1px solid #2a2a2a;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.tk-fi{flex:1;background:#2a2a2a;border-radius:99px;padding:8px 14px;font-size:.85rem;color:#555}
+.tk-fic{display:flex;gap:12px;color:#fff;font-size:1rem}
+.tk-day{text-align:center;font-size:.67rem;color:#555;margin:8px 0}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:960px){
+  .fi{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .tgrid2{grid-template-columns:repeat(2,1fr)}
+  .about-in,.contact-in{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .steps,.tgrid,.cgrid{grid-template-columns:1fr}
+  .tlayout{grid-template-columns:1fr}
+  .cpanel{position:static}
+  .nlinks{display:none}
+  .hero{padding:60px 16px 60px}
+  .fi{grid-template-columns:1fr}
+  .hstats{flex-direction:column}
+  .hstat{border-right:none!important;border-bottom:1px solid var(--bdr)}
+  .hstat:last-child{border-bottom:none}
+  .avals{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .fgrid{grid-template-columns:1fr}
+  .tgrid2{grid-template-columns:1fr 1fr}
+  .cfrow{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY AD -->
+<div class="adsticky" id="adSticky">
+  <span class="ab">AD</span>
+  <div class="adsi">Advertisement · 320×50 Mobile Banner · Google AdSense Ready</div>
+  <button class="adsc" onclick="document.getElementById('adSticky').style.display='none'">✕</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="ni">
+    <div class="nlogo" onclick="showHome()">
+      <div class="nli">🎭</div>FakeChat Studio
+    </div>
+    <div class="nlinks">
+      <button class="nl" onclick="goSec('toolsSec')">Tools</button>
+      <button class="nl" onclick="goSec('featSec')">Features</button>
+      <button class="nl" onclick="goSec('aboutSec')">About</button>
+      <button class="nl" onclick="goSec('faqSec')">FAQ</button>
+      <button class="nl" onclick="goSec('contactSec')">Contact</button>
+      <button class="ncta" onclick="goSec('toolsSec')">🚀 Start Free</button>
+    </div>
+    <button class="nback" id="nback" onclick="showHome()">← Back to Home</button>
+  </div>
+</nav>
+
+<!-- ============================================================ HOME PAGE -->
+<div id="homePage">
+<div class="adtop"><span class="ab">AD</span><span>728×90 Leaderboard Banner — Google AdSense Ready</span></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div><span class="stag">😈 5 Prank Tools — All Free</span></div>
+    <h1>Create <em>Realistic Fake Chats</em><br>In Under 30 Seconds</h1>
+    <p>Generate pixel-perfect fake WhatsApp, Instagram DM, iMessage, Facebook &amp; TikTok screenshots. Fool your friends instantly. No sign-up needed.</p>
+    <div class="hbtns">
+      <button class="hbp" onclick="goSec('toolsSec')">🚀 Try All Tools Free</button>
+      <button class="hbs" onclick="goSec('howSec')">▶ See How It Works</button>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="hsn">5</div><div class="hsl">Chat Tools</div></div>
+      <div class="hstat"><div class="hsn">100%</div><div class="hsl">Free</div></div>
+      <div class="hstat"><div class="hsn">∞</div><div class="hsl">Prank Ideas</div></div>
+      <div class="hstat"><div class="hsn">0</div><div class="hsl">Sign-ups</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec sec-g" id="howSec">
+  <div class="wrap ctr">
+    <span class="stag">⚡ How It Works</span>
+    <h2 class="sh">Three Steps to a Perfect Prank</h2>
+    <p class="ss">No skills needed. Create realistic screenshots in minutes.</p>
+    <div class="steps">
+      <div class="step"><div class="stepn">1</div><h3>Pick Your Platform</h3><p>Choose from WhatsApp, Instagram DM, iMessage, Facebook Messenger, or TikTok DM. Each tool perfectly replicates the real app's look.</p></div>
+      <div class="step"><div class="stepn">2</div><h3>Craft Your Conversation</h3><p>Add contact names, type messages, pick who sent each bubble, set timestamps, seen status, ticks, and every other tiny detail.</p></div>
+      <div class="step"><div class="stepn">3</div><h3>Download &amp; Share</h3><p>Hit Download to save a high-res PNG instantly. Post on TikTok, Reels, or send it directly to your friends.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="sec sec-w" id="toolsSec">
+  <div class="wrap ctr">
+    <span class="stag">🛠 Our Tools</span>
+    <h2 class="sh">Choose Your Chat Style</h2>
+    <p class="ss">Five hyper-realistic generators — each matched pixel-for-pixel to the real apps.</p>
+    <div class="tgrid">
+      <div class="tcard t-wa" onclick="openTool('wapp')">
+        <div class="tctop"><div class="ticon">💬</div><h3>WhatsApp Generator</h3><p>Authentic WhatsApp chats with green bubbles, blue ticks, timestamps, and the signature dark-green header.</p></div>
+        <div class="tcfoot"><div><span class="ttag">Chat</span><span class="ttag">Ticks</span><span class="ttag">Download</span></div><span class="tarrow">→</span></div>
+      </div>
+      <div class="tcard t-ig" onclick="openTool('insta')">
+        <div class="tctop"><div class="ticon">📸</div><h3>Instagram DM Generator</h3><p>Convincing Instagram DMs with gradient avatars, blue bubbles, and "Seen" status.</p></div>
+        <div class="tcfoot"><div><span class="ttag">DM</span><span class="ttag">Seen</span><span class="ttag">Social</span></div><span class="tarrow">→</span></div>
+      </div>
+      <div class="tcard t-im" onclick="openTool('imsg')">
+        <div class="tctop"><div class="ticon">🍏</div><h3>iMessage Generator</h3><p>Apple-perfect iMessage with iOS blue bubbles, delivered/read receipts, and iOS header design.</p></div>
+        <div class="tcfoot"><div><span class="ttag">iPhone</span><span class="ttag">iOS</span><span class="ttag">iMessage</span></div><span class="tarrow">→</span></div>
+      </div>
+      <div class="tcard t-fb" onclick="openTool('fbmsg')">
+        <div class="tctop"><div class="ticon">💙</div><h3>Facebook Messenger</h3><p>Realistic Messenger chats with blue bubbles, grey received bubbles, Active status and avatar thumbnails.</p></div>
+        <div class="tcfoot"><div><span class="ttag">Messenger</span><span class="ttag">Facebook</span><span class="ttag">Download</span></div><span class="tarrow">→</span></div>
+      </div>
+      <div class="tcard t-tk" onclick="openTool('tikmsg')">
+        <div class="tctop"><div class="ticon">🎵</div><h3>TikTok DM Generator</h3><p>Dark-mode TikTok Direct Messages with pink/red sent bubbles, dark received bubbles, and TikTok's exact UI style.</p></div>
+        <div class="tcfoot"><div><span class="ttag">TikTok</span><span class="ttag">DM</span><span class="ttag">Dark Mode</span></div><span class="tarrow">→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MID AD -->
+<div class="wrap"><div class="adbox"><span class="ab" style="margin-right:8px">AD</span>728×90 Banner — Google AdSense Ready</div></div>
+
+<!-- FEATURES -->
+<section class="sec sec-g" id="featSec">
+  <div class="wrap ctr">
+    <span class="stag">✨ Features</span>
+    <h2 class="sh">Everything You Need</h2>
+    <p class="ss">Packed with tools that make your screenshots look 100% authentic.</p>
+    <div class="fgrid">
+      <div class="fcard"><div class="ficon">📥</div><h4>HD Screenshot Download</h4><p>Save chats as high-resolution PNG files ready to share anywhere.</p></div>
+      <div class="fcard"><div class="ficon">💾</div><h4>Auto-Save Chats</h4><p>Conversations auto-save in your browser. Pick up where you left off.</p></div>
+      <div class="fcard"><div class="ficon">😄</div><h4>Quick Emoji Insert</h4><p>Tap any emoji from the quick strip to instantly add it to your message.</p></div>
+      <div class="fcard"><div class="ficon">⌨️</div><h4>Enter to Send</h4><p>Press Enter in the text box to add messages — just like the real apps.</p></div>
+      <div class="fcard"><div class="ficon">🔔</div><h4>Read Receipts</h4><p>Toggle Sent, Delivered, and Read status on WhatsApp &amp; iMessage.</p></div>
+      <div class="fcard"><div class="ficon">📱</div><h4>Mobile Optimised</h4><p>Works perfectly on phones and tablets. Create pranks on the go.</p></div>
+      <div class="fcard"><div class="ficon">🎨</div><h4>Pixel-Perfect Design</h4><p>Every pixel matches the real apps — fonts, bubbles, colours, headers.</p></div>
+      <div class="fcard"><div class="ficon">🔒</div><h4>100% Private</h4><p>Everything runs in your browser. Nothing is ever sent to any server.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="sec sec-w">
+  <div class="wrap ctr">
+    <span class="stag">🎯 Use Cases</span>
+    <h2 class="sh">Why People Love FakeChat Studio</h2>
+    <p class="ss">From pranks to viral content — here's how creators use our tools.</p>
+    <div class="cgrid">
+      <div class="ccard"><div class="cemoji">🎭</div><div><h3>Prank Your Friends</h3><p>Create fake celebrity DMs, fake confession texts, or shocking fake messages. Screen-record reactions for maximum content.</p></div></div>
+      <div class="ccard"><div class="cemoji">🎬</div><div><h3>TikTok &amp; Reels Content</h3><p>The "fake text reveal" format gets millions of views. Generate the perfect screenshot for your next viral video.</p></div></div>
+      <div class="ccard"><div class="cemoji">🎓</div><div><h3>Educational Demos</h3><p>Teachers use fake screenshots to demonstrate messaging etiquette and digital literacy without using real messages.</p></div></div>
+      <div class="ccard"><div class="cemoji">✍️</div><div><h3>Creative Writing</h3><p>Novelists and storytellers create visual text conversation props for narratives, blog posts, and social media stories.</p></div></div>
+      <div class="ccard"><div class="cemoji">😂</div><div><h3>Meme Creation</h3><p>The classic "unexpected text" meme format. Generate the perfect setup and punchline in a realistic chat bubble.</p></div></div>
+      <div class="ccard"><div class="cemoji">🎁</div><div><h3>Surprise Announcements</h3><p>Stage a funny fake "I got the job!" or fake celebrity message to surprise friends and family.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec-g" id="faqSec">
+  <div class="wrap ctr">
+    <span class="stag">❓ FAQ</span>
+    <h2 class="sh">Frequently Asked Questions</h2>
+    <p class="ss">Got questions? We have answers.</p>
+    <div class="faqlist">
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)"><span>Is FakeChat Studio completely free?</span><span class="faqico">+</span></div><div class="faqa">Yes, 100% free. No account, no sign-up, no hidden fees. All five tools are free forever.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)"><span>Do I need to download anything?</span><span class="faqico">+</span></div><div class="faqa">No downloads needed. Everything runs in your browser. Works on iPhone, Android, Mac, and PC.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)"><span>Are my chats saved anywhere?</span><span class="faqico">+</span></div><div class="faqa">Only in your browser's localStorage — completely private and never sent to any server.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)"><span>How do I download the screenshot?</span><span class="faqico">+</span></div><div class="faqa">After building your conversation, click the "Download" button. A high-resolution PNG saves to your device instantly.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)"><span>Is this affiliated with WhatsApp, Instagram, Apple, Facebook or TikTok?</span><span class="faqico">+</span></div><div class="faqa">No. FakeChat Studio is an independent entertainment and parody tool, not affiliated with any of these companies.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)"><span>Why isn't my chat saving between sessions?</span><span class="faqico">+</span></div><div class="faqa">Ensure you're not in incognito/private mode, as that clears localStorage when the session ends.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec sec-w" id="aboutSec">
+  <div class="wrap">
+    <div class="about-in">
+      <div class="about-tx">
+        <span class="stag">👋 About Us</span>
+        <h2>We Build Tools That Make People Smile</h2>
+        <p>FakeChat Studio was created in 2024 by a small team of developers and content creators who kept seeing the same problem: people wanted to create funny prank content but existing tools were clunky, ugly, or required paid subscriptions.</p>
+        <p>So we built the cleanest, most realistic fake chat generator on the internet — completely free, no sign-up. Every pixel is carefully crafted to match the real apps for maximum authenticity.</p>
+        <p>Our mission is simple: make people laugh. Whether you're pranking your best friend, making TikTok content, or building a meme, we've got you covered.</p>
+        <div class="avals">
+          <div class="aval"><strong>🆓 Always Free</strong><span>Core tools will never cost anything.</span></div>
+          <div class="aval"><strong>🔒 Privacy First</strong><span>Zero data collected. Stays in your browser.</span></div>
+          <div class="aval"><strong>⚡ Fast Updates</strong><span>Tools stay updated with real app designs.</span></div>
+          <div class="aval"><strong>❤️ Made with Love</strong><span>Built by creators, for creators.</span></div>
+        </div>
+      </div>
+      <div class="avis">
+        <div class="asr"><div class="asico">🌍</div><div><strong>50,000+</strong><span>Monthly Users</span></div></div>
+        <div class="asr"><div class="asico">📸</div><div><strong>200,000+</strong><span>Screenshots Generated</span></div></div>
+        <div class="asr"><div class="asico">⭐</div><div><strong>4.9 / 5</strong><span>Average User Rating</span></div></div>
+        <div class="asr"><div class="asico">🛠</div><div><strong>5 Tools</strong><span>WA · IG · iMsg · FB · TikTok</span></div></div>
+        <div class="asr"><div class="asico">🚀</div><div><strong>2024</strong><span>Founded</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec sec-g">
+  <div class="wrap ctr">
+    <span class="stag">👥 Our Team</span>
+    <h2 class="sh">The People Behind the Pranks</h2>
+    <p class="ss">A small but passionate team of developers and designers.</p>
+    <div class="tgrid2">
+      <div class="tmcard">
+        <div class="tmav" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">N</div>
+        <h4>Nayeem Barkati</h4>
+        <span class="tmrole">Co-Founder &amp; Developer</span>
+        <span class="tmbadge">⭐ Co-Founder</span>
+      </div>
+      <div class="tmcard">
+        <div class="tmav" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">S</div>
+        <h4>Sara Mehta</h4>
+        <span class="tmrole">UI/UX Designer</span>
+        <span class="tmbadge">🎨 Design</span>
+      </div>
+      <div class="tmcard">
+        <div class="tmav" style="background:linear-gradient(135deg,#10b981,#059669)">R</div>
+        <h4>Rohan Das</h4>
+        <span class="tmrole">Frontend Engineer</span>
+        <span class="tmbadge">💻 Dev</span>
+      </div>
+      <div class="tmcard">
+        <div class="tmav" style="background:linear-gradient(135deg,#f59e0b,#d97706)">P</div>
+        <h4>Priya Nair</h4>
+        <span class="tmrole">Content &amp; Growth</span>
+        <span class="tmbadge">📈 Growth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec-w" id="contactSec">
+  <div class="wrap">
+    <div class="contact-in">
+      <div class="contact-info">
+        <span class="stag">📬 Contact Us</span>
+        <h2>We'd Love to Hear From You</h2>
+        <p>Have a feature request, found a bug, or just want to say hi? We typically respond within 24 hours.</p>
+        <div class="citems">
+          <div class="citem"><div class="cico">📧</div><div><strong>Email</strong><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="72051610071b011c170101171f131b1e32151f131b1e5c111d1f">[email&#160;protected]</a></span></div></div>
+          <div class="citem"><div class="cico">📸</div><div><strong>Instagram</strong><span>@vin-cen-jo2</span></div></div>
+          <div class="citem"><div class="cico">🎵</div><div><strong>TikTok</strong><span>@fakechatstudio</span></div></div>
+          <div class="citem"><div class="cico">💬</div><div><strong>Discord</strong><span>discord.gg/fakechatstudio</span></div></div>
+        </div>
+      </div>
+      <div class="cform">
+        <h3>Send Us a Message</h3>
+        <div class="cfrow">
+          <div class="cfg"><label>First Name</label><input type="text" id="cfFirst" placeholder="Your name"></div>
+          <div class="cfg"><label>Last Name</label><input type="text" id="cfLast" placeholder="Last name"></div>
+        </div>
+        <div class="cfg"><label>Email</label><input type="email" id="cfEmail" placeholder="you@email.com"></div>
+        <div class="cfg"><label>Subject</label>
+          <select id="cfSub">
+            <option>General Inquiry</option><option>Bug Report</option>
+            <option>Feature Request</option><option>Business / Partnerships</option><option>Other</option>
+          </select>
+        </div>
+        <div class="cfg"><label>Message</label><textarea rows="4" id="cfMsg" placeholder="Tell us what's on your mind…"></textarea></div>
+        <button class="cfsub" onclick="submitContact()">📨 Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="ctasec">
+  <h2>Ready to Prank Someone? 😈</h2>
+  <p>It's free. It's instant. It's ridiculously realistic.</p>
+  <button class="ctabtn" onclick="goSec('toolsSec')">🚀 Create Your First Fake Chat</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fi">
+      <div class="fbrand">
+        <div class="nlogo" style="color:#fff"><div class="nli">🎭</div>FakeChat Studio</div>
+        <p>The internet's most realistic fake chat generator. Free, private, built for creators. No sign-up. No watermarks.</p>
+      </div>
+      <div class="fcol">
+        <h4>Tools</h4>
+        <button class="fl" onclick="openTool('wapp')">WhatsApp Generator</button>
+        <button class="fl" onclick="openTool('insta')">Instagram DM</button>
+        <button class="fl" onclick="openTool('imsg')">iMessage Generator</button>
+        <button class="fl" onclick="openTool('fbmsg')">Facebook Messenger</button>
+        <button class="fl" onclick="openTool('tikmsg')">TikTok DM</button>
+      </div>
+      <div class="fcol">
+        <h4>Company</h4>
+        <button class="fl" onclick="goSec('aboutSec')">About Us</button>
+        <button class="fl" onclick="goSec('contactSec')">Contact</button>
+        <button class="fl" onclick="goSec('faqSec')">FAQ</button>
+        <button class="fl" onclick="goSec('featSec')">Features</button>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <button class="fl" onclick="toast('Privacy Policy — coming soon!')">Privacy Policy</button>
+        <button class="fl" onclick="toast('Terms of Service — coming soon!')">Terms of Service</button>
+        <button class="fl" onclick="toast('Disclaimer — coming soon!')">Disclaimer</button>
+        <button class="fl" onclick="toast('Cookie Policy — coming soon!')">Cookie Policy</button>
+      </div>
+    </div>
+    <div class="fbot">
+      <span class="fbott">© 2024 FakeChat Studio. For entertainment purposes only. Not affiliated with WhatsApp, Meta, Instagram, Apple, Facebook or TikTok.</span>
+      <div class="fsocs">
+        <div class="fsoc" onclick="toast('Instagram: @vin-cen-jo2')">📸</div>
+        <div class="fsoc" onclick="toast('TikTok: @fakechatstudio')">🎵</div>
+        <div class="fsoc" onclick="toast('Email: wdbuisnessemail@gmail.com')">📧</div>
+        <div class="fsoc" onclick="toast('Discord: discord.gg/fakechatstudio')">💬</div>
+      </div>
+    </div>
+  </div>
+</footer>
+</div><!-- /homePage -->
+
+<!-- ============================================================ WHATSAPP TOOL -->
+<div class="tscreen" id="toolWapp">
+  <div class="thead"><div class="thi">
+    <button class="tbc" onclick="showHome()">← Back to Home</button>
+    <div class="ttr"><div class="tti wa">💬</div><div><h1>WhatsApp Chat Generator</h1><p>Realistic WhatsApp conversations with ticks, timestamps &amp; chat bubbles</p></div></div>
+  </div></div>
+  <div class="tbody"><div class="tlayout">
+    <div class="cpanel">
+      <div class="csect">Contact Info</div>
+      <div class="fg"><label>Contact Name</label><input type="text" id="waName" value="Rahul Singh" oninput="waHead()"></div>
+      <div class="fg"><label>Status</label><input type="text" id="waStat" value="online" oninput="waHead()"></div>
+      <div class="csect">New Message</div>
+      <div class="fg"><label>Message Side</label>
+        <div class="stog">
+          <button class="sbtn active" id="waBtnS" onclick="waSide('sent')">↪ You Sent</button>
+          <button class="sbtn" id="waBtnR" onclick="waSide('recv')">↩ They Sent</button>
+        </div>
+      </div>
+      <div class="fg"><label>Emojis</label><div class="estrip" id="waES"></div><textarea id="waTxt" rows="3" placeholder="Type your message…"></textarea></div>
+      <div class="frow">
+        <div class="fg"><label>Time</label><input type="text" id="waTime" value="9:41 AM"></div>
+        <div class="fg"><label>Tick</label>
+          <select id="waTick"><option value="sent">✓ Sent</option><option value="delivered">✓✓ Delivered</option><option value="read" selected>✓✓ Read (Blue)</option></select>
+        </div>
+      </div>
+      <div class="csect">Actions</div>
+      <button class="btn bg" onclick="waAdd()">💬 Add Message</button>
+      <div class="brow">
+        <button class="btn ba" onclick="dlChat('waPreview','whatsapp')">📥 Download</button>
+        <button class="btn bd" onclick="clrChat('waBody','wa')">🗑 Clear</button>
+      </div>
+      <button class="btn bo" onclick="shareLink()">🔗 Share Tool</button>
+    </div>
+    <div class="prevcol">
+      <div class="prevlbl">Live Preview</div>
+      <div class="pshell" id="waPreview">
+        <div class="wa-hdr"><div class="wa-av" id="waAvL">R</div><div class="wa-inf"><div class="wa-nm" id="waDN">Rahul Singh</div><div class="wa-st" id="waDS">online</div></div><div class="wa-ic"><span>📹</span><span>📞</span><span>⋮</span></div></div>
+        <div class="wa-body" id="waBody"></div>
+        <div class="wa-foot"><span>😊</span><div class="wa-fi">Message</div><span>📎</span><span>🎙</span></div>
+      </div>
+      <div class="spanel"><h4>😈 Fool Your Friends!</h4><p>Download and send to your group chat!</p><div class="sbtns"><button class="sbt" onclick="shareLink()">🔗 Copy Link</button><button class="sbt" onclick="tikIdea()">🎵 TikTok Idea</button></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============================================================ INSTAGRAM TOOL -->
+<div class="tscreen" id="toolInsta">
+  <div class="thead"><div class="thi">
+    <button class="tbc" onclick="showHome()">← Back to Home</button>
+    <div class="ttr"><div class="tti ig">📸</div><div><h1>Instagram DM Generator</h1><p>Convincing Instagram Direct Message screenshots with seen status</p></div></div>
+  </div></div>
+  <div class="tbody"><div class="tlayout">
+    <div class="cpanel">
+      <div class="csect">Profile Info</div>
+      <div class="fg"><label>Username</label><input type="text" id="igName" value="priya.sharma" oninput="igHead()"></div>
+      <div class="fg"><label>Active Status</label><input type="text" id="igAct" value="Active now" oninput="igHead()"></div>
+      <div class="csect">New Message</div>
+      <div class="fg"><label>Message Side</label>
+        <div class="stog">
+          <button class="sbtn active" id="igBtnS" onclick="igSide('sent')">↪ You Sent</button>
+          <button class="sbtn" id="igBtnR" onclick="igSide('recv')">↩ They Sent</button>
+        </div>
+      </div>
+      <div class="fg"><label>Emojis</label><div class="estrip" id="igES"></div><textarea id="igTxt" rows="3" placeholder="Type your message…"></textarea></div>
+      <div class="fg"><label>Seen Status</label>
+        <select id="igSeen"><option value="">None</option><option value="Seen">Seen</option><option value="Delivered">Delivered</option><option value="Seen 1m ago" selected>Seen 1m ago</option><option value="Seen just now">Seen just now</option><option value="Seen 5m ago">Seen 5m ago</option></select>
+      </div>
+      <div class="csect">Actions</div>
+      <button class="btn" style="background:linear-gradient(135deg,#e1306c,#f77737);color:#fff;margin-bottom:8px" onclick="igAdd()">📸 Add Message</button>
+      <div class="brow">
+        <button class="btn ba" onclick="dlChat('igPreview','instagram')">📥 Download</button>
+        <button class="btn bd" onclick="clrChat('igBody','ig')">🗑 Clear</button>
+      </div>
+      <button class="btn bo" onclick="shareLink()">🔗 Share Tool</button>
+    </div>
+    <div class="prevcol">
+      <div class="prevlbl">Live Preview</div>
+      <div class="pshell" id="igPreview">
+        <div class="ig-hdr"><span class="ig-bk">‹</span><div class="ig-av" id="igAvL">P</div><div class="ig-inf"><div class="ig-un" id="igDN">priya.sharma</div><div class="ig-sub" id="igDA">Active now</div></div><div class="ig-hic"><span>📹</span><span>ℹ</span></div></div>
+        <div class="ig-body" id="igBody"></div>
+        <div class="ig-foot"><span style="font-size:1.15rem">📷</span><div class="ig-fi">Message…</div><div class="ig-fic"><span>🎙</span><span>❤️</span></div></div>
+      </div>
+      <div class="spanel"><h4>😈 Go Viral!</h4><p>Download and create a Reel with the screenshot!</p><div class="sbtns"><button class="sbt" onclick="shareLink()">🔗 Copy Link</button><button class="sbt" onclick="tikIdea()">🎵 Reel Idea</button></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============================================================ IMESSAGE TOOL -->
+<div class="tscreen" id="toolImsg">
+  <div class="thead"><div class="thi">
+    <button class="tbc" onclick="showHome()">← Back to Home</button>
+    <div class="ttr"><div class="tti im">🍏</div><div><h1>iMessage Generator</h1><p>Apple-perfect iMessage bubbles with delivered/read receipts &amp; iOS design</p></div></div>
+  </div></div>
+  <div class="tbody"><div class="tlayout">
+    <div class="cpanel">
+      <div class="csect">Contact Info</div>
+      <div class="fg"><label>Contact Name</label><input type="text" id="imName" value="Mom" oninput="imHead()"></div>
+      <div class="csect">New Message</div>
+      <div class="fg"><label>Message Side</label>
+        <div class="stog">
+          <button class="sbtn active" id="imBtnS" onclick="imSide('sent')">↪ You Sent</button>
+          <button class="sbtn" id="imBtnR" onclick="imSide('recv')">↩ They Sent</button>
+        </div>
+      </div>
+      <div class="fg"><label>Emojis</label><div class="estrip" id="imES"></div><textarea id="imTxt" rows="3" placeholder="iMessage…"></textarea></div>
+      <div class="frow">
+        <div class="fg"><label>Time</label><input type="text" id="imTime" value="9:41 AM"></div>
+        <div class="fg"><label>Receipt</label>
+          <select id="imRcpt"><option value="">None</option><option value="Delivered">Delivered</option><option value="Read" selected>Read</option><option value="Read 9:41 AM">Read 9:41 AM</option></select>
+        </div>
+      </div>
+      <div class="fg"><label>Date Separator (optional)</label><input type="text" id="imSep" placeholder="e.g. Today 9:30 AM"></div>
+      <div class="csect">Actions</div>
+      <button class="btn" style="background:linear-gradient(135deg,#007aff,#34aadc);color:#fff;margin-bottom:8px" onclick="imAdd()">💬 Add Message</button>
+      <div class="brow">
+        <button class="btn ba" onclick="dlChat('imPreview','imessage')">📥 Download</button>
+        <button class="btn bd" onclick="clrChat('imBody','im')">🗑 Clear</button>
+      </div>
+      <button class="btn bo" onclick="shareLink()">🔗 Share Tool</button>
+    </div>
+    <div class="prevcol">
+      <div class="prevlbl">Live Preview</div>
+      <div class="pshell" id="imPreview">
+        <div class="im-hdr"><div class="im-av" id="imAvL">M</div><div class="im-cn" id="imDN">Mom</div><div class="im-sub">iMessage</div></div>
+        <div class="im-body" id="imBody"></div>
+        <div class="im-foot"><span style="color:#007aff;font-size:1.05rem">＋</span><div class="im-fi">iMessage</div><span class="im-send">▲</span></div>
+      </div>
+      <div class="spanel"><h4>😈 Fool Your Friends!</h4><p>Download and send to your group chat!</p><div class="sbtns"><button class="sbt" onclick="shareLink()">🔗 Copy Link</button><button class="sbt" onclick="tikIdea()">🎵 TikTok Idea</button></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============================================================ FACEBOOK MESSENGER TOOL -->
+<div class="tscreen" id="toolFbmsg">
+  <div class="thead"><div class="thi">
+    <button class="tbc" onclick="showHome()">← Back to Home</button>
+    <div class="ttr"><div class="tti fb">💙</div><div><h1>Facebook Messenger Generator</h1><p>Realistic Messenger chats with blue bubbles, active status &amp; avatar rows</p></div></div>
+  </div></div>
+  <div class="tbody"><div class="tlayout">
+    <div class="cpanel">
+      <div class="csect">Contact Info</div>
+      <div class="fg"><label>Contact Name</label><input type="text" id="fbName" value="Jessica Williams" oninput="fbHead()"></div>
+      <div class="fg"><label>Status</label>
+        <select id="fbStatSel" onchange="fbHead()">
+          <option value="Active now">Active now</option>
+          <option value="Active 2m ago">Active 2m ago</option>
+          <option value="Active 1h ago">Active 1h ago</option>
+          <option value="Active yesterday">Active yesterday</option>
+        </select>
+      </div>
+      <div class="csect">New Message</div>
+      <div class="fg"><label>Message Side</label>
+        <div class="stog">
+          <button class="sbtn active" id="fbBtnS" onclick="fbSide('sent')">↪ You Sent</button>
+          <button class="sbtn" id="fbBtnR" onclick="fbSide('recv')">↩ They Sent</button>
+        </div>
+      </div>
+      <div class="fg"><label>Emojis</label><div class="estrip" id="fbES"></div><textarea id="fbTxt" rows="3" placeholder="Type a message…"></textarea></div>
+      <div class="frow">
+        <div class="fg"><label>Day Label (opt)</label><input type="text" id="fbDay" placeholder="e.g. Monday 3:30 PM"></div>
+        <div class="fg"><label>Receipt</label>
+          <select id="fbRcpt"><option value="">None</option><option value="Delivered">Delivered</option><option value="Seen" selected>Seen</option><option value="Seen 3:42 PM">Seen 3:42 PM</option></select>
+        </div>
+      </div>
+      <div class="csect">Actions</div>
+      <button class="btn" style="background:linear-gradient(135deg,#1877f2,#42a5f5);color:#fff;margin-bottom:8px" onclick="fbAdd()">💙 Add Message</button>
+      <div class="brow">
+        <button class="btn ba" onclick="dlChat('fbPreview','facebook')">📥 Download</button>
+        <button class="btn bd" onclick="clrChat('fbBody','fb')">🗑 Clear</button>
+      </div>
+      <button class="btn bo" onclick="shareLink()">🔗 Share Tool</button>
+    </div>
+    <div class="prevcol">
+      <div class="prevlbl">Live Preview</div>
+      <div class="pshell" id="fbPreview">
+        <div class="fb-hdr">
+          <span class="fb-bk">‹</span>
+          <div class="fb-av" id="fbAvL">J<div class="fb-dot"></div></div>
+          <div class="fb-inf"><div class="fb-nm" id="fbDN">Jessica Williams</div><div class="fb-st" id="fbDS">Active now</div></div>
+          <div class="fb-hic">
+            <div class="fb-hib">📞</div>
+            <div class="fb-hib">📹</div>
+            <div class="fb-hib">ℹ</div>
+          </div>
+        </div>
+        <div class="fb-body" id="fbBody"></div>
+        <div class="fb-foot">
+          <span class="fb-fic">➕</span>
+          <span class="fb-fic">📷</span>
+          <div class="fb-fi">Aa</div>
+          <div class="fb-fic2"><span>👍</span></div>
+        </div>
+      </div>
+      <div class="spanel"><h4>😈 Fool Your Friends!</h4><p>Download and share the Messenger screenshot!</p><div class="sbtns"><button class="sbt" onclick="shareLink()">🔗 Copy Link</button><button class="sbt" onclick="tikIdea()">🎵 TikTok Idea</button></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============================================================ TIKTOK DM TOOL -->
+<div class="tscreen" id="toolTimsg">
+  <div class="thead"><div class="thi">
+    <button class="tbc" onclick="showHome()">← Back to Home</button>
+    <div class="ttr"><div class="tti tk">🎵</div><div><h1>TikTok DM Generator</h1><p>Dark-mode TikTok Direct Messages with pink bubbles &amp; TikTok-exact UI</p></div></div>
+  </div></div>
+  <div class="tbody"><div class="tlayout">
+    <div class="cpanel">
+      <div class="csect">Profile Info</div>
+      <div class="fg"><label>Username</label><input type="text" id="tkName" value="@charlidamelio" oninput="tkHead()"></div>
+      <div class="fg"><label>Follower Status</label><input type="text" id="tkStat" value="Follows you" oninput="tkHead()"></div>
+      <div class="csect">New Message</div>
+      <div class="fg"><label>Message Side</label>
+        <div class="stog">
+          <button class="sbtn active" id="tkBtnS" onclick="tkSide('sent')">↪ You Sent</button>
+          <button class="sbtn" id="tkBtnR" onclick="tkSide('recv')">↩ They Sent</button>
+        </div>
+      </div>
+      <div class="fg"><label>Emojis</label><div class="estrip" id="tkES"></div><textarea id="tkTxt" rows="3" placeholder="Type a message…"></textarea></div>
+      <div class="frow">
+        <div class="fg"><label>Day Label (opt)</label><input type="text" id="tkDay" placeholder="e.g. Yesterday"></div>
+        <div class="fg"><label>Receipt</label>
+          <select id="tkRcpt"><option value="">None</option><option value="Delivered">Delivered</option><option value="Read" selected>Read</option></select>
+        </div>
+      </div>
+      <div class="csect">Actions</div>
+      <button class="btn" style="background:linear-gradient(135deg,#fe2c55,#ee1d52);color:#fff;margin-bottom:8px" onclick="tkAdd()">🎵 Add Message</button>
+      <div class="brow">
+        <button class="btn ba" onclick="dlChat('tkPreview','tiktok')">📥 Download</button>
+        <button class="btn bd" onclick="clrChat('tkBody','tk')">🗑 Clear</button>
+      </div>
+      <button class="btn bo" onclick="shareLink()">🔗 Share Tool</button>
+    </div>
+    <div class="prevcol">
+      <div class="prevlbl">Live Preview</div>
+      <div class="pshell" id="tkPreview">
+        <div class="tk-hdr">
+          <span class="tk-bk">‹</span>
+          <div class="tk-av" id="tkAvL">C<div class="tk-vfy">✓</div></div>
+          <div class="tk-inf"><div class="tk-nm" id="tkDN">@charlidamelio</div><div class="tk-st" id="tkDS">Follows you</div></div>
+          <div class="tk-hic"><span class="tk-hib">⋮</span></div>
+        </div>
+        <div class="tk-body" id="tkBody"></div>
+        <div class="tk-foot">
+          <div class="tk-fi">Send a message...</div>
+          <div class="tk-fic"><span>❤️</span><span>🎵</span></div>
+        </div>
+      </div>
+      <div class="spanel" style="background:linear-gradient(135deg,#1a1a1a,#2a1a2a);border-color:#333"><h4 style="color:#fff">😈 Fool Your Friends!</h4><p style="color:#aaa">Download the TikTok DM screenshot and go viral!</p><div class="sbtns"><button class="sbt" onclick="shareLink()">🔗 Copy Link</button><button class="sbt" onclick="tikIdea()">🎵 TikTok Idea</button></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastEl"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* ================= STATE ================= */
+var _wa='sent', _ig='sent', _im='sent', _fb='sent', _tk='sent';
+var EMOJIS=['😂','❤️','😍','🔥','💀','😭','🙏','😎','🤣','😅','👀','💯','🤩','😩','💪','🎉','😏','🤔','😬','🥺','😤','😈','🫡','💬','🎵','💙'];
+
+/* ================= INIT ================= */
+window.onload=function(){
+  ['waES','igES','imES','fbES','tkES'].forEach(function(cid,i){
+    var tids=['waTxt','igTxt','imTxt','fbTxt','tkTxt'];
+    buildES(cid,tids[i]);
+  });
+  // Enter-to-send
+  addEnter('waTxt',waAdd); addEnter('igTxt',igAdd); addEnter('imTxt',imAdd);
+  addEnter('fbTxt',fbAdd); addEnter('tkTxt',tkAdd);
+  loadLS();
+};
+function buildES(cid,tid){
+  var c=document.getElementById(cid);
+  EMOJIS.forEach(function(e){
+    var b=document.createElement('button');
+    b.className='eb';b.textContent=e;b.type='button';
+    b.onclick=function(){var t=document.getElementById(tid);t.value+=e;t.focus();};
+    c.appendChild(b);
+  });
+}
+function addEnter(tid,fn){
+  document.getElementById(tid).addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();fn();}
+  });
+}
+
+/* ================= NAV ================= */
+function showHome(){
+  document.getElementById('homePage').style.display='';
+  ['toolWapp','toolInsta','toolImsg','toolFbmsg','toolTimsg'].forEach(function(id){
+    document.getElementById(id).classList.remove('active');
+  });
+  document.getElementById('nback').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openTool(t){
+  document.getElementById('homePage').style.display='none';
+  ['toolWapp','toolInsta','toolImsg','toolFbmsg','toolTimsg'].forEach(function(id){
+    document.getElementById(id).classList.remove('active');
+  });
+  var m={wapp:'toolWapp',insta:'toolInsta',imsg:'toolImsg',fbmsg:'toolFbmsg',tikmsg:'toolTimsg'};
+  document.getElementById(m[t]).classList.add('active');
+  document.getElementById('nback').style.display='flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goSec(id){
+  showHome();
+  setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);
+}
+
+/* ================= WHATSAPP ================= */
+function waSide(s){_wa=s;tog('waBtnS','waBtnR',s==='sent');}
+function waHead(){
+  var n=document.getElementById('waName').value||'Contact';
+  var s=document.getElementById('waStat').value||'';
+  set('waDN',n);set('waDS',s);set('waAvL',n[0].toUpperCase());
+}
+function waAdd(){
+  var txt=document.getElementById('waTxt').value.trim();
+  if(!txt){toast('⚠️ Type a message first');return;}
+  var time=document.getElementById('waTime').value.trim()||nowTime();
+  var tick=document.getElementById('waTick').value;
+  var body=document.getElementById('waBody');
+  var d=document.createElement('div');
+  d.className='wa-msg '+_wa;
+  var th='';
+  if(_wa==='sent'){
+    var tk=tick==='sent'?'<span class="wa-tk grey">✓</span>':tick==='delivered'?'<span class="wa-tk grey">✓✓</span>':'<span class="wa-tk blue">✓✓</span>';
+    th='<div class="wa-meta"><span class="wa-tm">'+time+'</span>'+tk+'</div>';
+  } else {
+    th='<div class="wa-meta"><span class="wa-tm">'+time+'</span></div>';
+  }
+  d.innerHTML=esc(txt).replace(/\n/g,'<br>')+th;
+  body.appendChild(d);body.scrollTop=body.scrollHeight;
+  document.getElementById('waTxt').value='';
+  pop();saveLS();
+}
+
+/* ================= INSTAGRAM ================= */
+function igSide(s){_ig=s;tog('igBtnS','igBtnR',s==='sent');}
+function igHead(){
+  var n=document.getElementById('igName').value||'username';
+  set('igDN',n);set('igDA',document.getElementById('igAct').value||'');
+  set('igAvL',n[0].toUpperCase());
+}
+function igAdd(){
+  var txt=document.getElementById('igTxt').value.trim();
+  if(!txt){toast('⚠️ Type a message first');return;}
+  var seen=document.getElementById('igSeen').value;
+  var body=document.getElementById('igBody');
+  var old=body.querySelector('.ig-seen');if(old)old.remove();
+  var d=document.createElement('div');d.className='ig-msg '+_ig;
+  d.innerHTML=esc(txt).replace(/\n/g,'<br>');body.appendChild(d);
+  if(seen&&_ig==='sent'){var s=document.createElement('div');s.className='ig-seen';s.textContent=seen;body.appendChild(s);}
+  body.scrollTop=body.scrollHeight;
+  document.getElementById('igTxt').value='';pop();saveLS();
+}
+
+/* ================= IMESSAGE ================= */
+function imSide(s){_im=s;tog('imBtnS','imBtnR',s==='sent');}
+function imHead(){var n=document.getElementById('imName').value||'Contact';set('imDN',n);set('imAvL',n[0].toUpperCase());}
+function imAdd(){
+  var txt=document.getElementById('imTxt').value.trim();
+  if(!txt){toast('⚠️ Type a message first');return;}
+  var rcpt=document.getElementById('imRcpt').value;
+  var sep=document.getElementById('imSep').value.trim();
+  var body=document.getElementById('imBody');
+  var old=body.querySelector('.im-rcpt');if(old)old.remove();
+  if(sep){var sd=document.createElement('div');sd.className='im-date';sd.textContent=sep;body.appendChild(sd);document.getElementById('imSep').value='';}
+  var d=document.createElement('div');d.className='im-msg '+_im;
+  d.innerHTML=esc(txt).replace(/\n/g,'<br>');body.appendChild(d);
+  if(rcpt&&_im==='sent'){var r=document.createElement('div');r.className='im-rcpt';r.textContent=rcpt;body.appendChild(r);}
+  body.scrollTop=body.scrollHeight;
+  document.getElementById('imTxt').value='';pop();saveLS();
+}
+
+/* ================= FACEBOOK MESSENGER ================= */
+function fbSide(s){_fb=s;tog('fbBtnS','fbBtnR',s==='sent');}
+function fbHead(){
+  var n=document.getElementById('fbName').value||'Friend';
+  var s=document.getElementById('fbStatSel').value||'Active now';
+  set('fbDN',n);set('fbDS',s);set('fbAvL',n[0].toUpperCase());
+}
+function fbAdd(){
+  var txt=document.getElementById('fbTxt').value.trim();
+  if(!txt){toast('⚠️ Type a message first');return;}
+  var day=document.getElementById('fbDay').value.trim();
+  var rcpt=document.getElementById('fbRcpt').value;
+  var body=document.getElementById('fbBody');
+  var old=body.querySelector('.fb-rcpt');if(old)old.remove();
+  if(day){var dd=document.createElement('div');dd.className='fb-day';dd.textContent=day;body.appendChild(dd);document.getElementById('fbDay').value='';}
+  if(_fb==='recv'){
+    var row=document.createElement('div');row.className='fb-recvrow';
+    var sav=document.createElement('div');sav.className='fb-sav';
+    var fbN=document.getElementById('fbName').value||'F';
+    sav.textContent=fbN[0].toUpperCase();
+    var d=document.createElement('div');d.className='fb-msg recv';
+    d.innerHTML=esc(txt).replace(/\n/g,'<br>');
+    row.appendChild(sav);row.appendChild(d);body.appendChild(row);
+  } else {
+    var d=document.createElement('div');d.className='fb-msg sent';
+    d.innerHTML=esc(txt).replace(/\n/g,'<br>');body.appendChild(d);
+  }
+  if(rcpt&&_fb==='sent'){var r=document.createElement('div');r.className='fb-rcpt';r.textContent=rcpt;body.appendChild(r);}
+  body.scrollTop=body.scrollHeight;
+  document.getElementById('fbTxt').value='';pop();saveLS();
+}
+
+/* ================= TIKTOK DM ================= */
+function tkSide(s){_tk=s;tog('tkBtnS','tkBtnR',s==='sent');}
+function tkHead(){
+  var n=document.getElementById('tkName').value||'@user';
+  var s=document.getElementById('tkStat').value||'';
+  set('tkDN',n);set('tkDS',s);
+  var first=(n.replace('@','')||'U')[0].toUpperCase();
+  set('tkAvL',first);
+}
+function tkAdd(){
+  var txt=document.getElementById('tkTxt').value.trim();
+  if(!txt){toast('⚠️ Type a message first');return;}
+  var day=document.getElementById('tkDay').value.trim();
+  var rcpt=document.getElementById('tkRcpt').value;
+  var body=document.getElementById('tkBody');
+  var old=body.querySelector('.tk-rcpt');if(old)old.remove();
+  if(day){var dd=document.createElement('div');dd.className='tk-day';dd.textContent=day;body.appendChild(dd);document.getElementById('tkDay').value='';}
+  if(_tk==='recv'){
+    var row=document.createElement('div');row.className='tk-recvrow';
+    var sav=document.createElement('div');sav.className='tk-sav';
+    var tkN=document.getElementById('tkName').value||'U';
+    sav.textContent=(tkN.replace('@','')||'U')[0].toUpperCase();
+    var d=document.createElement('div');d.className='tk-msg recv';
+    d.innerHTML=esc(txt).replace(/\n/g,'<br>');
+    row.appendChild(sav);row.appendChild(d);body.appendChild(row);
+  } else {
+    var d=document.createElement('div');d.className='tk-msg sent';
+    d.innerHTML=esc(txt).replace(/\n/g,'<br>');body.appendChild(d);
+  }
+  if(rcpt&&_tk==='sent'){var r=document.createElement('div');r.className='tk-rcpt';r.textContent=rcpt;body.appendChild(r);}
+  body.scrollTop=body.scrollHeight;
+  document.getElementById('tkTxt').value='';pop();saveLS();
+}
+
+/* ================= CLEAR / DOWNLOAD ================= */
+function clrChat(bodyId,key){
+  if(!confirm('Clear all messages?'))return;
+  document.getElementById(bodyId).innerHTML='';
+  try{localStorage.removeItem('fcs_'+key);}catch(e){}
+  toast('✅ Chat cleared!');
+}
+function dlChat(previewId,name){
+  var el=document.getElementById(previewId);
+  toast('📸 Generating screenshot…');
+  var wm=document.createElement('div');
+  wm.style.cssText='position:absolute;bottom:55px;right:8px;font-size:9px;color:rgba(255,255,255,0.25);z-index:50;font-family:sans-serif;pointer-events:none;';
+  wm.textContent='FakeChat Studio';
+  el.style.position='relative';el.appendChild(wm);
+  html2canvas(el,{scale:3,useCORS:true,allowTaint:true,backgroundColor:'#ffffff',logging:false}).then(function(c){
+    el.removeChild(wm);
+    var a=document.createElement('a');
+    a.download=name+'_'+Date.now()+'.png';
+    a.href=c.toDataURL('image/png');a.click();
+    toast('✅ Screenshot saved!');
+  }).catch(function(err){el.removeChild(wm);toast('❌ Error — please try again');console.error(err);});
+}
+
+/* ================= SHARE / FAQ / CONTACT ================= */
+function shareLink(){
+  var url=window.location.href;
+  var t='😈 Create realistic fake chat screenshots FREE → '+url;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('🔗 Link copied!');}).catch(function(){prompt('Copy:',url);});}
+  else{prompt('Copy:',url);}
+}
+var _ideas=['💡 TikTok: Show fake text then do a slow reveal + reaction!','💡 Idea: "I accidentally texted my crush... 😱"','💡 Reel: Fake celebrity DM prank on best friend!','💡 TikTok: "Got this message at 3AM 😂"','💡 Idea: Screen record friend reading the fake text!'];
+function tikIdea(){toast(_ideas[Math.floor(Math.random()*_ideas.length)],4200);}
+function toggleFaq(el){
+  var item=el.parentElement;var open=item.classList.contains('open');
+  document.querySelectorAll('.faqitem.open').forEach(function(i){i.classList.remove('open');});
+  if(!open)item.classList.add('open');
+}
+function submitContact(){
+  var f=document.getElementById('cfFirst').value.trim();
+  var e=document.getElementById('cfEmail').value.trim();
+  var m=document.getElementById('cfMsg').value.trim();
+  if(!f||!e||!m){toast('⚠️ Fill in all required fields');return;}
+  toast('✅ Message sent! We\'ll reply within 24 hours 🎉',3600);
+  ['cfFirst','cfLast','cfEmail','cfMsg'].forEach(function(id){document.getElementById(id).value='';});
+}
+
+/* ================= LOCAL STORAGE ================= */
+function saveLS(){
+  try{
+    localStorage.setItem('fcs_wa',document.getElementById('waBody').innerHTML);
+    localStorage.setItem('fcs_ig',document.getElementById('igBody').innerHTML);
+    localStorage.setItem('fcs_im',document.getElementById('imBody').innerHTML);
+    localStorage.setItem('fcs_fb',document.getElementById('fbBody').innerHTML);
+    localStorage.setItem('fcs_tk',document.getElementById('tkBody').innerHTML);
+    localStorage.setItem('fcs_wan',document.getElementById('waName').value);
+    localStorage.setItem('fcs_ign',document.getElementById('igName').value);
+    localStorage.setItem('fcs_imn',document.getElementById('imName').value);
+    localStorage.setItem('fcs_fbn',document.getElementById('fbName').value);
+    localStorage.setItem('fcs_tkn',document.getElementById('tkName').value);
+  }catch(e){}
+}
+function loadLS(){
+  try{
+    var keys=[['fcs_wa','waBody'],['fcs_ig','igBody'],['fcs_im','imBody'],['fcs_fb','fbBody'],['fcs_tk','tkBody']];
+    keys.forEach(function(k){var v=localStorage.getItem(k[0]);if(v)document.getElementById(k[1]).innerHTML=v;});
+    var ns=[['fcs_wan','waName',waHead],['fcs_ign','igName',igHead],['fcs_imn','imName',imHead],['fcs_fbn','fbName',fbHead],['fcs_tkn','tkName',tkHead]];
+    ns.forEach(function(k){var v=localStorage.getItem(k[0]);if(v){document.getElementById(k[1]).value=v;k[2]();}});
+  }catch(e){}
+}
+
+/* ================= UTILS ================= */
+function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
+function tog(a,b,aActive){
+  document.getElementById(a).classList.toggle('active',aActive);
+  document.getElementById(b).classList.toggle('active',!aActive);
+}
+function nowTime(){
+  var d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?'PM':'AM';
+  h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+ap;
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pop(){
+  try{
+    var ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);o.type='sine';
+    o.frequency.setValueAtTime(880,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(440,ctx.currentTime+0.1);
+    g.gain.setValueAtTime(0.07,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.15);
+    o.start(ctx.currentTime);o.stop(ctx.currentTime+0.16);
+  }catch(e){}
+}
+
+/* ================= TOAST ================= */
+function toast(msg,dur){
+  var el=document.getElementById('toastEl');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){el.classList.remove('show');},dur||2400);
+}
+</script>
+</body>
+</html>
